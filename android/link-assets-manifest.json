@@ -1,0 +1,41 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/Vazirmatn-Black.ttf",
+      "sha1": "191357058835e5feaf920f1bc1e18852d7231815"
+    },
+    {
+      "path": "assets/fonts/Vazirmatn-Bold.ttf",
+      "sha1": "800d5fb11c8246a47335026b465c37dc78ee3b91"
+    },
+    {
+      "path": "assets/fonts/Vazirmatn-ExtraBold.ttf",
+      "sha1": "aa3eff689f1f34151a2ffe8d7b52c5feff502af7"
+    },
+    {
+      "path": "assets/fonts/Vazirmatn-ExtraLight.ttf",
+      "sha1": "dec99fd3e1d2f04a2a0d164070295a663ad34464"
+    },
+    {
+      "path": "assets/fonts/Vazirmatn-Light.ttf",
+      "sha1": "c2d9a4f01887d93d010b2ac629baa501c679ff84"
+    },
+    {
+      "path": "assets/fonts/Vazirmatn-Medium.ttf",
+      "sha1": "8de2d98182ea6f3e5c0ed6c26b176cb0435aa846"
+    },
+    {
+      "path": "assets/fonts/Vazirmatn-Regular.ttf",
+      "sha1": "6660957145a253b7741c56c964c772b1faa09487"
+    },
+    {
+      "path": "assets/fonts/Vazirmatn-SemiBold.ttf",
+      "sha1": "d1a7ea721e63054329b46faf0aceb2088bdb5930"
+    },
+    {
+      "path": "assets/fonts/Vazirmatn-Thin.ttf",
+      "sha1": "f12e5fa78b5160b72dcccc301c00b6d87e534bd9"
+    }
+  ]
+}
