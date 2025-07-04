@@ -25,19 +25,24 @@ const HomeScreen: React.FC = () => {
   useEffect(() => {
     (async () => {
       setBaarbargNumber(await getSetting('baarbargNumber'));
-      setupdateDataDisable(true)
-      await updateSettingsFromServer()
-      .then(async (res) => {
-        if (res === 'success') {
-          setSenderNumber(await getSetting('trusted_sender'));
-          setReceiverNumber(await getSetting('forward_to'));
-        }
-      })
-      .catch((error) => {
-        console.log(error);
-        Alert.alert('❌ خطا', 'بروزرسانی تنظیمات با خطا مواجه شد.');
-      })
-      .finally(() => setupdateDataDisable(false))
+      if((await getSetting('trusted_sender') == null || await getSetting('trusted_sender') == "") || (await getSetting('forward_to') == null || await getSetting('forward_to') == "")){
+        setupdateDataDisable(true)
+        await updateSettingsFromServer()
+        .then(async (res) => {
+          if (res === 'success') {
+            setSenderNumber(await getSetting('trusted_sender'));
+            setReceiverNumber(await getSetting('forward_to'));
+          }
+        })
+        .catch(() => {
+          Alert.alert('❌ خطا', 'بروزرسانی تنظیمات با خطا مواجه شد.');
+        })
+        .finally(() => setupdateDataDisable(false))
+      }else{
+        setSenderNumber(await getSetting('trusted_sender'));
+        setReceiverNumber(await getSetting('forward_to'));
+      }
+      
     })();
   }, []);
 
@@ -63,8 +68,7 @@ const HomeScreen: React.FC = () => {
           ]);
         }
       })
-      .catch((error) => {
-        console.log(error);
+      .catch(() => {
         Alert.alert('❌ خطا', 'بروزرسانی تنظیمات با خطا مواجه شد.');
       })
       .finally(() => setupdateDataDisable(false))
@@ -73,10 +77,17 @@ const HomeScreen: React.FC = () => {
   const updateBaarbargPhone = async () => {
     setPhoneNumberDisable(true)
     if(baarbargNumber !== "" && baarbargNumber.length === 11 && baarbargNumber.startsWith('09')){
-      await setSetting('baarbargNumber',baarbargNumber)
-      Alert.alert('', '✅ شماره باربرگ با موفقیت بروزرسانی شد.', [
+      if(baarbargNumber !== receiverNumber && baarbargNumber !== senderNumber){
+        await setSetting('baarbargNumber',baarbargNumber)
+        Alert.alert('', '✅ شماره باربرگ با موفقیت بروزرسانی شد.', [
+          { text: 'بستن', onPress: () => {} },
+        ]);
+      }else{
+        Alert.alert('', '❌ شماره وارد شده نمیتواند یکی از شماره های گیرنده یا فرستنده باشد.', [
         { text: 'بستن', onPress: () => {} },
       ]);
+      }
+      
     }else{
       Alert.alert('', '❌ شماره وارد شده معتبر نمیباشد.', [
         { text: 'بستن', onPress: () => {} },
@@ -138,12 +149,22 @@ const HomeScreen: React.FC = () => {
                   value={baarbargNumber}
                   keyboardType='phone-pad'
                   maxLength={11}
+                  placeholder='شماره باربرگ'
+                  placeholderTextColor={'#4d4d4d'}
                   onChangeText={(text) => setBaarbargNumber(text)}
                 />
               </View>
-              <TouchableOpacity style={styles.submitInput} onPress={updateBaarbargPhone} disabled={PhoneNumberDisable}>
-                <Check size={24} color="#ffffff" />
+              <TouchableOpacity
+                style={styles.submitInput}
+                onPress={updateBaarbargPhone}
+                disabled={PhoneNumberDisable}
+                activeOpacity={0.8}
+              >
+                <View style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
+                  <Check size={24} color="#ffffff" />
+                </View>
               </TouchableOpacity>
+
             </View>
             <Text style={styles.guideText}>شماره ای که با آن در باربرگ ثبت نام کرده اید را وارد نمایید.</Text>
           </View>
