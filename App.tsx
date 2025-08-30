@@ -45,7 +45,7 @@ const App: React.FC = () => {
     <SafeAreaView style={styles.container}>
       <StatusBar
         barStyle="light-content"
-        backgroundColor="#6C5CE7"
+        backgroundColor="#ffffff"
       />
       <HomeScreen />
     </SafeAreaView>

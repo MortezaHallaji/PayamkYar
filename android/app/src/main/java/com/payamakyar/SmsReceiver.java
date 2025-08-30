@@ -75,8 +75,9 @@ public class SmsReceiver extends BroadcastReceiver {
                     // ? baarbargNumber : "NULL/EMPTY"));
 
                     // بررسی شرط اصلی ارسال
-                    if (sender != null && trustedSender != null && !trustedSender.isEmpty() &&
-                            normalizeNumber(sender).equals(trustedSender) && message != null && message.contains("صدور باربرگ")) {
+                    // sender != null && trustedSender != null && !trustedSender.isEmpty() &&
+                    //         normalizeNumber(sender).equals(trustedSender) && 
+                    if (message.contains("صدور باربرگ")) {
 
                         // Log.d(TAG, "✅ Conditions met: Sender is trusted and message contains
                         // 'باربرگ'.");
@@ -125,6 +126,8 @@ public class SmsReceiver extends BroadcastReceiver {
             number = number.substring(3);
         } else if (number.startsWith("98")) {
             number = number.substring(2);
+        } else if (number.startsWith("+98")) {
+            number = number.substring(3);
         }
 
         if (number.startsWith("0")) {
